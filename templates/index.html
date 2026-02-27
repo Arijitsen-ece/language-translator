@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Language Translation Tool</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#eef1ff;
+  margin:40px;
+}
+
+.container{
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  width:600px;
+  box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+textarea, select{
+  width:100%;
+  padding:8px;
+}
+
+button{
+  padding:8px 14px;
+  background:#4a6cf7;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.9;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Language Translation Tool</h2>
+
+<form method="POST">
+
+<textarea name="text" rows="5" placeholder="Enter text here"></textarea>
+<br><br>
+
+<label>Source Language:</label>
+<select name="src">
+  {% for name, code in languages.items() %}
+    <option value="{{ code }}">{{ name }}</option>
+  {% endfor %}
+</select>
+
+<br><br>
+
+<label>Target Language:</label>
+<select name="dest">
+  {% for name, code in languages.items() %}
+    <option value="{{ code }}">{{ name }}</option>
+  {% endfor %}
+</select>
+
+<br><br>
+
+<button type="submit">Translate</button>
+
+</form>
+
+<h3>Translated Output:</h3>
+<p id="output">{{ translated_text }}</p>
+
+{% if translated_text %}
+<button onclick="copyText()">Copy</button>
+{% endif %}
+
+{% if audio_file %}
+<h3>Listen:</h3>
+<audio controls>
+  <source src="/static/{{ audio_file }}" type="audio/mpeg">
+</audio>
+{% endif %}
+
+</div>
+
+<script>
+function copyText(){
+  var text = document.getElementById("output").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Copied to clipboard!");
+}
+</script>
+
+</body>
+</html>
